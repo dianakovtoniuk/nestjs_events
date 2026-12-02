@@ -7,6 +7,8 @@ import { JwtStrategy } from './jwt.strategy';
 import { LocalStrategy } from './local.strategy';
 import { User } from './user.entity';
 import { UsersController } from './users.controller';
+import { AuthResolver } from './auth.resolver';
+import { UserResolver } from './user.resolver';
 import { UserService } from './user.service';
 import { UserDoesNotExistConstraint } from './validation/user-does-not-exist.constraint';
 
@@ -26,6 +28,8 @@ import { UserDoesNotExistConstraint } from './validation/user-does-not-exist.con
     LocalStrategy,
     JwtStrategy,
     AuthService,
+    AuthResolver,
+    UserResolver,
     UserService,
     UserDoesNotExistConstraint,
   ],

@@ -1,4 +1,5 @@
 import { Type } from '@nestjs/common';
+import { Field, ObjectType } from '@nestjs/graphql';
 import { Expose } from 'class-transformer';
 import { SelectQueryBuilder } from 'typeorm';
 
@@ -9,24 +10,30 @@ export interface PaginateOptions {
 }
 
 export function Paginated<T>(classRef: Type<T>) {
+  @ObjectType()
   class PaginationResult<T> {
     constructor(partial: Partial<PaginationResult<T>>) {
       Object.assign(this, partial);
     }
 
     @Expose()
+    @Field({ nullable: true })
     first: number;
 
     @Expose()
+    @Field({ nullable: true })
     last: number;
 
     @Expose()
+    @Field({ nullable: true })
     limit: number;
 
     @Expose()
+    @Field({ nullable: true })
     total?: number;
 
     @Expose()
+    @Field(() => [classRef], { nullable: true })
     data: T[];
   }
 
